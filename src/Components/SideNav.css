@@ -25,3 +25,24 @@
 .sidenav a:hover {
   background-color: #333;
 }
+
+.side-list {
+  list-style: none;
+  padding: 10px;
+  margin-top: 20px;
+  overflow-y: auto;
+}
+
+.news-article {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.news-article a {
+  color: #aaa;
+  text-decoration: none;
+}
+
+.news-article a:hover {
+  color: white;
+}
