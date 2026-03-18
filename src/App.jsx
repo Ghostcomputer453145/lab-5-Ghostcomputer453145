@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import CoinInfo from "./Components/CoinInfo"
 
 const API_KEY = import.meta.env.VITE_APP_API_KEY
 
@@ -32,7 +33,12 @@ function App() {
             coinData.ProofType !== "N/A"
           )
           .map(coinData => (
-            <li key={coinData.FullName}>{coinData.FullName}</li>
+            <CoinInfo
+              key={coinData.Name}
+              image={coinData.ImageUrl}
+              name={coinData.FullName}
+              symbol={coinData.Name}
+            />
           ))}
       </ul>
     </div>
