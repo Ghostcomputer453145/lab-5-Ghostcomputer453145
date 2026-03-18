@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { Routes, Route } from "react-router-dom"
+import SideNav from "./Components/SideNav"
 import './App.css'
 import CoinInfo from "./Components/CoinInfo"
 
@@ -26,72 +28,112 @@ function App() {
   }, [])
 
   const searchItems = (searchValue) => {
+
     setSearchInput(searchValue)
 
-    if (searchValue !== "") {
+    if (searchValue !== "" && list) {
+
       const filteredData = list.Data.filter((item) =>
         Object.values(item.CoinInfo)
           .join("")
           .toLowerCase()
           .includes(searchValue.toLowerCase())
       )
+
       setFilteredResults(filteredData)
-    } else {
+
+    } else if (list) {
       setFilteredResults(list.Data)
     }
+
   }
 
   return (
-    <div className="whole-page">
+    <div>
 
-      <h1>My Crypto List</h1>
+      <SideNav />
 
-      <input
-        type="text"
-        placeholder="Search..."
-        onChange={(inputString) =>
-          searchItems(inputString.target.value)
-        }
-      />
+      <div style={{ marginLeft: "220px" }}>
 
-      <ul>
-        {searchInput.length > 0
-          ? filteredResults.map((coin) => {
-              const coinData = coin.CoinInfo
+        <Routes>
 
-              if (
-                coinData.Algorithm !== "N/A" &&
-                coinData.ProofType !== "N/A"
-              ) {
-                return (
-                  <CoinInfo
-                    key={coinData.Name}
-                    image={coinData.ImageUrl}
-                    name={coinData.FullName}
-                    symbol={coinData.Name}
-                  />
-                )
-              }
+          <Route path="/" element={
 
-              return null
-            })
-          : list?.Data
-              .map(data => data.CoinInfo)
-              .filter(
-                coinData =>
-                  coinData.Algorithm !== "N/A" &&
-                  coinData.ProofType !== "N/A"
-              )
-              .map(coinData => (
-                <CoinInfo
-                  key={coinData.Name}
-                  image={coinData.ImageUrl}
-                  name={coinData.FullName}
-                  symbol={coinData.Name}
-                />
-              ))
-        }
-      </ul>
+            <div className="whole-page">
+
+              <h1>My Crypto List</h1>
+
+              <input
+                type="text"
+                placeholder="Search..."
+                onChange={(e) => searchItems(e.target.value)}
+              />
+
+              <ul>
+
+                {searchInput.length > 0
+                  ? filteredResults.map((coin) => {
+
+                      const coinData = coin.CoinInfo
+
+                      if (
+                        coinData.Algorithm !== "N/A" &&
+                        coinData.ProofType !== "N/A"
+                      ) {
+                        return (
+                          <CoinInfo
+                            key={coinData.Name}
+                            image={coinData.ImageUrl}
+                            name={coinData.FullName}
+                            symbol={coinData.Name}
+                          />
+                        )
+                      }
+
+                      return null
+                    })
+
+                  : list?.Data
+                      .map((data) => data.CoinInfo)
+                      .filter(
+                        (coinData) =>
+                          coinData.Algorithm !== "N/A" &&
+                          coinData.ProofType !== "N/A"
+                      )
+                      .map((coinData) => (
+                        <CoinInfo
+                          key={coinData.Name}
+                          image={coinData.ImageUrl}
+                          name={coinData.FullName}
+                          symbol={coinData.Name}
+                        />
+                      ))
+                }
+
+              </ul>
+
+            </div>
+
+          }/>
+
+          <Route
+            path="/market"
+            element={<h1 style={{ color: "white" }}>Market Page</h1>}
+          />
+
+          <Route
+            path="/news"
+            element={<h1 style={{ color: "white" }}>News Page</h1>}
+          />
+
+          <Route
+            path="/portfolio"
+            element={<h1 style={{ color: "white" }}>Portfolio Page</h1>}
+          />
+
+        </Routes>
+
+      </div>
 
     </div>
   )
