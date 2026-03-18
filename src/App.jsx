@@ -62,6 +62,8 @@ function App() {
             <div className="whole-page">
 
               <h1>My Crypto List</h1>
+              <p><strong>Name:</strong> Yumin Jang</p>
+              <p><strong>Z Number:</strong> Z23655899</p>
 
               <input
                 type="text"
