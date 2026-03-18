@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import "./SideNav.css"
-import News from "./News"
+import CryptoNews from "./News"
 
 const SideNav = () => {
   return (
@@ -13,7 +13,7 @@ const SideNav = () => {
       <Link to="/news">News</Link>
       <Link to="/portfolio">Portfolio</Link>
 
-      <News />
+      <CryptoNews />
 
     </div>
   )

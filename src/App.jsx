@@ -16,7 +16,7 @@ function App() {
 
     const fetchAllCoinData = async () => {
       const response = await fetch(
-        "https://min-api.cryptocompare.com/data/top/totaltoptiervol?limit=10&assetClass=ALL&tsym=usd&api_key=" + API_KEY
+        "https://min-api.cryptocompare.com/data/top/totaltoptiervol?limit=30&assetClass=ALL&tsym=usd&api_key=" + API_KEY
       )
 
       const json = await response.json()
