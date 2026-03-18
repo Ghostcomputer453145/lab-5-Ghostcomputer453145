@@ -1,0 +1,23 @@
+.coin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 400px;
+  margin: auto;
+  gap: 20px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.coin img {
+  width: 40px;
+}
+
+.coin-name {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.coin-symbol {
+  color: #aaa;
+}
